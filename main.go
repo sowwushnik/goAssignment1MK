@@ -1,0 +1,42 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+
+	"github.com/sowwushnik/assignment1/library"
+)
+
+func main() {
+	scanner := bufio.NewScanner(os.Stdin)
+	lib := library.NewLibrary()
+
+	for {
+		fmt.Println("\nMain Menu")
+		fmt.Println("1. Library  2. Shapes  3. Company  4. Bank  0. Exit")
+		fmt.Print("> ")
+
+		if !scanner.Scan() {
+			break
+		}
+		choice := strings.TrimSpace(scanner.Text())
+
+		switch choice {
+		case "1":
+			library.RunMenu(lib)
+		case "2":
+			fmt.Println("Shapes module is not implemented yet.")
+		case "3":
+			fmt.Println("Company module is not implemented yet.")
+		case "4":
+			fmt.Println("Bank module is not implemented yet.")
+		case "0":
+			fmt.Println("Exiting...")
+			return
+		default:
+			fmt.Println("Invalid option, please try again.")
+		}
+	}
+}

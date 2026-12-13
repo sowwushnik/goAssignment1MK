@@ -20,20 +20,19 @@ func NewLibrary() *Library {
 
 func (l *Library) AddBook(b Book) error {
 	if _, exists := l.books[b.ID]; exists {
-		return errors.New("Book already exists")
-	} else {
-		l.books[b.ID] = b
-		return nil
+		return errors.New("book already exists")
 	}
+	l.books[b.ID] = b
+	return nil
 }
 
 func (l *Library) BorrowBook(id string) error {
 	book, exists := l.books[id]
 	if !exists {
-		return errors.New("Book does not exist")
+		return errors.New("book does not exist")
 	}
 	if book.IsBorrowed {
-		return errors.New("Book is borrowed")
+		return errors.New("book is borrowed")
 	}
 	book.IsBorrowed = true
 	l.books[id] = book
@@ -43,10 +42,10 @@ func (l *Library) BorrowBook(id string) error {
 func (l *Library) ReturnBook(id string) error {
 	book, exists := l.books[id]
 	if !exists {
-		return errors.New("Book does not exist")
+		return errors.New("book does not exist")
 	}
 	if !book.IsBorrowed {
-		return errors.New("Book is not borrowed")
+		return errors.New("book is not borrowed")
 	}
 	book.IsBorrowed = false
 	l.books[id] = book
