@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/sowwushnik/assignment1/bank"
 	"github.com/sowwushnik/assignment1/company"
 	"github.com/sowwushnik/assignment1/library"
 	"github.com/sowwushnik/assignment1/shapes"
@@ -14,6 +15,7 @@ import (
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 	lib := library.NewLibrary()
+	acc := bank.NewBankAccount("253653", "Student User")
 
 	for {
 		fmt.Println("\nMain Menu")
@@ -33,7 +35,7 @@ func main() {
 		case "3":
 			company.RunDemo()
 		case "4":
-			fmt.Println("Bank module is not implemented yet.")
+			bank.RunMenu(acc)
 		case "0":
 			fmt.Println("Exiting...")
 			return
