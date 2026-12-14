@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/sowwushnik/assignment1/company"
 	"github.com/sowwushnik/assignment1/library"
 	"github.com/sowwushnik/assignment1/shapes"
 )
@@ -30,7 +31,7 @@ func main() {
 		case "2":
 			shapes.PrintShapesDemo()
 		case "3":
-			fmt.Println("Company module is not implemented yet.")
+			company.RunDemo()
 		case "4":
 			fmt.Println("Bank module is not implemented yet.")
 		case "0":
