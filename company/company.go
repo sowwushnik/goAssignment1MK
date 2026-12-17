@@ -1,6 +1,9 @@
 package company
 
-import "fmt"
+import (
+	"fmt"
+	"slices"
+)
 
 type Employee interface {
 	GetDetails() string
@@ -52,8 +55,15 @@ func (c *Company) ListEmployees() {
 		fmt.Println("No employees in the company.")
 		return
 	}
-	for _, emp := range c.employees {
-		fmt.Println(emp.GetDetails())
+
+	ids := make([]uint64, 0, len(c.employees))
+	for id := range c.employees {
+		ids = append(ids, id)
+	}
+	slices.Sort(ids)
+
+	for _, id := range ids {
+		fmt.Println(c.employees[id].GetDetails())
 	}
 }
 
